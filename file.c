@@ -168,7 +168,7 @@ do_stdin(struct sheet *asheet, FILE *outfd)
      * but the tmpfilename
      */
      
-    (void) strcpy(tmpfile, "/tmp/mpage-stdin-XXXXXX");
+    (void) strcpy(tmpfile, "mpage-stdin-XXXXXX");
     if ( (tmpfd = mkstemp(tmpfile)) == -1) {
         fprintf(stderr, "%s: cannot create temporary file\n", MPAGE);
         perror(MPAGE);
@@ -209,7 +209,7 @@ do_stdin(struct sheet *asheet, FILE *outfd)
          * a temporary file; this temporary file will then
          * be used as input to the do_doc routine
          */
-        (void)strcpy(tmpfile, "/tmp/mpageXXXXXX");
+        (void)strcpy(tmpfile, "mpageXXXXXX");
         if ( (tmpfd = mkstemp(tmpfile)) == -1) {
             fprintf(stderr, "%s: cannot create temporary file\n", MPAGE);
             perror(MPAGE);
@@ -281,7 +281,7 @@ do_stdin(struct sheet *asheet, FILE *outfd)
 	/*
 	 * store the input to the temporary file to guess encoding correctly
 	 */
-        (void)strcpy(tmpfile, "/tmp/mpageXXXXXX");
+        (void)strcpy(tmpfile, "mpageXXXXXX");
         if ( (tmpfd = mkstemp(tmpfile)) == -1) {
             fprintf(stderr, "%s: cannot create temporary file\n", MPAGE);
 	    tmpfile[0] = 0;
