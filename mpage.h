@@ -183,7 +183,7 @@ struct sheet {
 	int (*sh_width)();	/* postscript width across a printed page */
 	int (*sh_height)();	/* postscript height of a printed page */
 	int sh_rotate;		/* angle to rotate the page */
-	void (*sh_outline)();	/* text to print as outline for */
+	void (*sh_outline)(FILE *);	/* text to print as outline for */
 				/*    the printed sheet*/
 	struct	pagepoints *sh_pagepoints; /* where to put pages on */
 					     /*    the printed sheet */
@@ -337,39 +337,39 @@ extern int check_utf8;          /* do we want tocheck for UTF-8 or not */
 
 
 /* args.c */
-int do_args();
+int do_args(int, char **, int);
 int do_env();
 /* file.c */
-void do_file();
-void do_pr_file();
-void do_stdin();
-void do_sheets();
+void do_file(char *, struct sheet *, FILE *);
+void do_pr_file(char *, struct sheet *, FILE *);
+void do_stdin(struct sheet *, FILE *);
+void do_sheets(int (*)(FILE *, struct sheet *, FILE *), FILE *, struct sheet *, FILE *);
 /* glob.c */
-void usage();
+void usage(int);
 /* page.c */
 void check_papersize();
 void set_page();
-int select_pagetype();
+int select_pagetype(char *);
 void show_pagetypes();
 int xbase1(), xbase2();
 int ybase1(), ybase2(), ybase3(), ybase4();
 int ytop1(), ytop2(), ytop3(), ytop4();
 int xwid1(), xwid2();
 int yht1(), yht2(), yht4();
-void outline_1();       
-void outline_2();       
-void outline_4();       
-void outline_8();       
-void sheetheader();
-void mp_outline();
+void outline_1(FILE *);       
+void outline_2(FILE *);       
+void outline_4(FILE *);       
+void outline_8(FILE *);       
+void sheetheader(FILE *, char *);
+void mp_outline(FILE *, struct sheet *);
 /* post.c */
-int ps_check();
-void do_ps_doc();
+int ps_check(FILE *);
+void do_ps_doc(FILE *, struct sheet *, FILE *, char *);
 /* text.c */
-void do_text_doc();
+void do_text_doc(FILE *, struct sheet *, FILE *, char *);
 /* util.c */
-void memgets_init();
-char *memgets();
+void memgets_init(char *, int);
+char *memgets(char *, int);
 
 /*
  * For OS/2

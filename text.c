@@ -55,9 +55,9 @@ static char file_date[LINESIZE];
 /*
  * Function Declarations
  */
-static int do_text_sheet();
-static int text_onepage();
-static char *mp_get_text();
+static int do_text_sheet(FILE *, struct sheet *, FILE *);
+static int text_onepage(FILE *, struct sheet *, FILE *);
+static char *mp_get_text(FILE *, struct pageloc *, struct sheet *);
 
 #ifdef KANJI
 int get_wc( FILE * );
@@ -67,11 +67,7 @@ int get_wc( FILE * );
  * a printed page as decribed by asheet, and prints this on outfd.
  */
 void
-do_text_doc(fd, asheet, outfd, fname)
- FILE *fd;
- struct sheet *asheet;
- FILE *outfd;
- char * fname;
+do_text_doc(FILE *fd, struct sheet *asheet, FILE *outfd, char *fname)
 {
     struct stat file_stat;
 
@@ -100,10 +96,7 @@ do_text_doc(fd, asheet, outfd, fname)
  * do_text_sheet creates one printed sheet consisting of several reduced pages
  */
 static int
-do_text_sheet(fd, asheet, outfd)
- FILE *fd;
- struct sheet *asheet;
- FILE *outfd;
+do_text_sheet(FILE *fd, struct sheet *asheet, FILE *outfd)
 {
     int rtn_val = FILE_MORE;
     int peekc;
@@ -284,10 +277,7 @@ do_text_sheet(fd, asheet, outfd)
  * all scaling, translation, and rotation has already been done before
  */
 static int
-text_onepage(file, asheet, outfd)
- FILE *file;
- struct sheet *asheet;
- FILE *outfd;
+text_onepage(FILE *file, struct sheet *asheet, FILE *outfd)
 {
     char *text;
 #ifdef KANJI
@@ -397,14 +387,10 @@ text_onepage(file, asheet, outfd)
 
 static char *
 #ifndef KANJI
-mp_get_text(infile, locp, asheet)
+mp_get_text(FILE *infile, struct pageloc *locp, struct sheet *asheet)
 #else
-mp_get_text(infile, locp, asheet, kp)
- int *kp;
+mp_get_text(FILE *infile, struct pageloc *locp, struct sheet *asheet, int *kp)
 #endif
- FILE *infile;
- struct pageloc *locp;
- struct sheet *asheet;
 {
     int gathering;
     int tabcnt;

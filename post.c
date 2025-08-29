@@ -70,26 +70,26 @@ static char * tex2;
 /*
  * Function declarations 
  */
-static int   ps_gettype();
-static void  do_post_doc();
+static int   ps_gettype(FILE *, FILE *);
+static void  do_post_doc(FILE *, struct sheet *, FILE *);
 #if 0
 static void  do_other_doc();
 #endif
-static void  ps_copyprolog();
-static void  ps_roff_copyprolog();
-static void  ps_mpage_copyprolog();
-static void  ps_skip_to_page();
-static int   do_post_sheet();
-static void  ps_sheetsetup();
-static int   post_onepage();
-static int   post_flush_onepage();
-static int   post_one_line();
-static void  do_roff_tailer();
-int   ps_check();
-void  do_ps_doc();
+static void  ps_copyprolog(FILE *, FILE *);
+static void  ps_roff_copyprolog(FILE *, FILE *);
+static void  ps_mpage_copyprolog(FILE *, FILE *);
+static void  ps_skip_to_page(FILE *);
+static int   do_post_sheet(FILE *, struct sheet *, FILE *);
+static void  ps_sheetsetup(FILE *);
+static int   post_onepage(FILE *, struct sheet *, FILE *);
+static int   post_flush_onepage(int, struct sheet *, FILE *);
+static int   post_one_line(char *, FILE *, FILE *, int *, int);
+static void  do_roff_tailer(FILE *, FILE *);
+int   ps_check(FILE *);
+void  do_ps_doc(FILE *, struct sheet *, FILE *, char *);
 
-static int post_flush_onepage();
-static int  ps_store_to_page();
+static int post_flush_onepage(int, struct sheet *, FILE *);
+static int  ps_store_to_page(FILE *);
 
 /*
  * Peek at the first two chacters on the open file and check for the
@@ -97,8 +97,7 @@ static int  ps_store_to_page();
  * then the characters are pushed back into the input stream (hopefully).
  */
 int
-ps_check(infd)
- FILE *infd;
+ps_check(FILE *infd)
 {
     int firstchar;
     int secondchar;
@@ -175,9 +174,7 @@ ps_check(infd)
 
 
 static int
-ps_gettype(fd, outfd)
- FILE *fd;
- FILE *outfd;
+ps_gettype(FILE *fd, FILE *outfd)
 {
     int ps_type, end_comments;
 
@@ -293,11 +290,7 @@ ps_gettype(fd, outfd)
 
 
 void
-do_ps_doc(fd, asheet, outfd, fname)
- FILE *fd;
- struct sheet *asheet;
- FILE *outfd;
- char * fname;
+do_ps_doc(FILE *fd, struct sheet *asheet, FILE *outfd, char *fname)
 {
 
     Debug(DB_PSDOC, "%%do_ps_doc: postscript document\n", 0);
@@ -315,10 +308,7 @@ do_ps_doc(fd, asheet, outfd, fname)
 
 
 static void
-do_post_doc(fd, asheet, outfd)
- FILE *fd;
- struct sheet *asheet;
- FILE *outfd;
+do_post_doc(FILE *fd, struct sheet *asheet, FILE *outfd)
 {
 
     ps_at_trailer = FALSE;
@@ -340,10 +330,7 @@ do_post_doc(fd, asheet, outfd)
 #if 0
 /* not used yet... */
 static void
-do_other_doc(fd, asheet, outfd)
- FILE *fd;
- struct sheet *asheet;
- FILE *outfd;
+do_other_doc(FILE *fd, struct sheet *asheet, FILE *outfd)
 {
 
     ps_at_trailer = FALSE;
@@ -357,9 +344,7 @@ do_other_doc(fd, asheet, outfd)
 
 
 static void
-ps_copyprolog(fd, outfd)
- FILE *fd;
- FILE *outfd;
+ps_copyprolog(FILE *fd, FILE *outfd)
 {
 
     Debug(DB_PSDOC, "%%ps_copyprolog: adding mpage prolog\n", 0);
@@ -430,9 +415,7 @@ ps_copyprolog(fd, outfd)
 
 
 static void
-ps_roff_copyprolog(fd, outfd)
- FILE *fd;
- FILE *outfd;
+ps_roff_copyprolog(FILE *fd, FILE *outfd)
 {
 
     Debug(DB_PSDOC, "%%ps_roff_copyprolog: copying psroff prolog\n", 0);
@@ -466,9 +449,7 @@ ps_roff_copyprolog(fd, outfd)
 
 
 static void
-ps_mpage_copyprolog(fd, outfd)
- FILE *fd;
- FILE *outfd;
+ps_mpage_copyprolog(FILE *fd, FILE *outfd)
 {
 
     Debug(DB_PSDOC, "%%ps_mpage_copyprolog: skipping mpage prolog\n", 0);
@@ -484,8 +465,7 @@ ps_mpage_copyprolog(fd, outfd)
 
 
 static void
-ps_skip_to_page(fd)
- FILE *fd;
+ps_skip_to_page(FILE *fd)
 {
 
     Debug(DB_PSDOC, "%%ps_skip to page: reading until %%%%Page:\n", 0);
@@ -506,8 +486,7 @@ static char *stored_page = NULL;
 static int stored_page_size = 0;
 
 static int
-ps_store_to_page(fd)
- FILE *fd;
+ps_store_to_page(FILE *fd)
 {
     int totlen = 0;
 
@@ -557,10 +536,7 @@ char *NScale =  "/gpnsavematrix {orgmatrix currentmatrix pop} bind def\n"
 #endif /* NSCALE */
 
 static int
-do_post_sheet(fd, asheet, outfd)
- FILE *fd;
- struct sheet *asheet;
- FILE *outfd;
+do_post_sheet(FILE *fd, struct sheet *asheet, FILE *outfd)
 {
     int rtn_val = FILE_MORE;
     int sh_high, sh_wide;
@@ -923,8 +899,7 @@ do_post_sheet(fd, asheet, outfd)
 
 
 static void
-ps_sheetsetup(outfd)
- FILE *outfd;
+ps_sheetsetup(FILE *outfd)
 {
 
     switch (ps_posttype) {
@@ -944,10 +919,7 @@ ps_sheetsetup(outfd)
 
 
 static int
-post_onepage(fd, asheet, outfd)
- FILE *fd;
- struct sheet *asheet;
- FILE *outfd;
+post_onepage(FILE *fd, struct sheet *asheet, FILE *outfd)
 {
     int indoc = 0;
 
@@ -977,10 +949,7 @@ post_onepage(fd, asheet, outfd)
 
 
 static int
-post_flush_onepage(totlen, asheet, outfd)
- int totlen;
- struct sheet *asheet;
- FILE *outfd;
+post_flush_onepage(int totlen, struct sheet *asheet, FILE *outfd)
 {
     int indoc = 0;
 
@@ -1014,12 +983,7 @@ post_flush_onepage(totlen, asheet, outfd)
 
 
 static int
-post_one_line(line, fd, outfd, indoc, flush_page)
- char * line;
- FILE *fd;
- FILE *outfd;
- int * indoc;
- int flush_page;
+post_one_line(char *line, FILE *fd, FILE *outfd, int *indoc, int flush_page)
 {
         if (strncmp(line, "%%BeginDocument", 15) == 0) {
             (*indoc)++;
@@ -1093,8 +1057,7 @@ post_one_line(line, fd, outfd, indoc, flush_page)
 
 
 static void
-do_roff_tailer(fd, outfd)
- FILE *fd, *outfd;
+do_roff_tailer(FILE *fd, FILE *outfd)
 {
 #ifdef DEBUG
         int i = 0;

@@ -352,8 +352,7 @@ yht4()
 
 
 void
-outline_1(outfd)
- FILE *outfd;
+outline_1(FILE *outfd)
 {
 	/* one page outline */
 	fprintf(outfd, "0 setlinewidth\n");
@@ -368,8 +367,7 @@ outline_1(outfd)
 
 
 void
-outline_2(outfd)
- FILE *outfd;
+outline_2(FILE *outfd)
 {
 	/* two page outline */
 	outline_1(outfd);
@@ -382,8 +380,7 @@ outline_2(outfd)
 
 
 void
-outline_4(outfd)
- FILE *outfd;
+outline_4(FILE *outfd)
 {
 	/* four page outline */
 	outline_2(outfd);
@@ -396,8 +393,7 @@ outline_4(outfd)
 
 
 void
-outline_8(outfd)
- FILE *outfd;
+outline_8(FILE *outfd)
 {
 	/* eight page outline */
 	outline_4(outfd);
@@ -412,9 +408,7 @@ outline_8(outfd)
 
 
 void
-mp_outline(outfd, asheet)
- FILE *outfd;
- struct sheet *asheet;
+mp_outline(FILE *outfd, struct sheet *asheet)
 {
 
     if (opt_outline) {
@@ -428,9 +422,7 @@ mp_outline(outfd, asheet)
 
 
 void
-sheetheader(outfd, fname)
- FILE *outfd;
- char *fname;
+sheetheader(FILE *outfd, char *fname)
 {
 
     if (opt_sheetheader) {

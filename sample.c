@@ -29,16 +29,14 @@
  * Function Declarations
  */
 static void do_sample();
-static void urshow();
-static void lrshow();
-static void ulshow();
-static void llshow();
-static void box();
+static void urshow(int, int);
+static void lrshow(int, int);
+static void ulshow(int, int);
+static void llshow(int, int);
+static void box(int, int);
 
 int
-main(argc, argv)
- int argc;
- char **argv;
+main(int argc, char **argv)
 {
     int currarg;
 

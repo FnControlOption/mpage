@@ -36,10 +36,7 @@ static int looks_utf8(FILE *fp);
  * determined then the proper conversion routine is selected.
  */
 void
-do_file(fname, asheet, outfd)
- char *fname;
- struct sheet *asheet;
- FILE *outfd;
+do_file(char *fname, struct sheet *asheet, FILE *outfd)
 {
     FILE *fd;
     int in_type;
@@ -113,10 +110,7 @@ do_file(fname, asheet, outfd)
  * through pr(1).
  */
 void
-do_pr_file(fname, asheet, outfd)
- char *fname;
- struct sheet *asheet;
- FILE *outfd;
+do_pr_file(char *fname, struct sheet *asheet, FILE *outfd)
 {
     FILE *fd;
     char command[LINESIZE];
@@ -157,9 +151,7 @@ do_pr_file(fname, asheet, outfd)
  * do_stdin uses do_????_doc to process the standard input
  */
 void
-do_stdin(asheet, outfd)
- struct sheet *asheet;
- FILE *outfd;
+do_stdin(struct sheet *asheet, FILE *outfd)
 {
 #if 1
     FILE *fd;
@@ -391,11 +383,7 @@ iswanted(int sn)
  * it does sheet selection and reversal.
  */
 void
-do_sheets(sheetfunc, inf, asheet, outf)
-    int (*sheetfunc)();
-    FILE *inf;
-    struct sheet *asheet;
-    FILE *outf;
+do_sheets(int (*sheetfunc)(FILE *, struct sheet *, FILE *), FILE *inf, struct sheet *asheet, FILE *outf)
 {
     FILE *nullf = NULL;
     register int sheetno;

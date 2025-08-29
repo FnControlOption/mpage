@@ -37,14 +37,12 @@
 /*
  * Function Declarations
  */
-static void ps_title();
+static void ps_title(char *, FILE *);
 
 char *current_locale;
 
 int
-main(argc, argv)
-int argc;
-char **argv;
+main(int argc, char **argv)
 {
     FILE *outfd;
     int currarg;
@@ -215,9 +213,7 @@ char **argv;
  * ps_title prints a post script header suitable for PS processors
  */
 static void
-ps_title(name, outfd)
- char *name;
- FILE *outfd;
+ps_title(char *name, FILE *outfd)
 {
     time_t curr_time;
     char *time_str;
