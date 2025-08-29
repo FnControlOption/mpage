@@ -1,0 +1,5 @@
+*.exe
+*.o
+mpage
+mpage.1
+msample

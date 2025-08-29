@@ -1,0 +1,65 @@
+User visable changes
+
+Version 2.5.8 June 2023
+--------------------------
+- fix licence on encoding.h.PC850
+
+Version 2.5.7 June 2017
+--------------------------
+- relicense tot GPL properly
+
+Version 2.5.6 Januari 2008
+--------------------------
+- honour /etc/papaersize file
+
+Version 2.5.5 November 2006
+--------------------------
+- Builds with gcc4
+- large page margins specs wont give unpredictable results.
+- Enabling KANJI support should still provide viable output for non-KANJI locales
+
+Version 2.5.4 May 2004
+--------------------------
+- Support for UTF-8 files.
+- Various fixes
+
+Version 2.5.3 Oktober 2002
+--------------------------
+- Support A0 paper
+- A Newline after a formfeed is removed.
+- the -X option now always prints the filename/header on the left
+  and the physical page number on the right.
+- New -J option to set initial page counter value.
+- Improved handling of Postscript input with EPS includes.
+- Other bugfixes
+
+Version 2.5.2 Januari 2002
+--------------------------
+- Various fixes
+
+- Support for more paper types
+
+See CHANGES file for detailed changelog
+
+Version 2.5 November 1997
+-------------------------
+- Support for A3 paper
+
+- dvips output should work better now. Note: figures might still
+  go wrong and some dvips file still fail...
+
+- Included mergeps program to merger two postscript files.
+  See Contrib/mergeps.txt for details.
+
+
+Version 2.4 September 1996
+--------------------------
+- option -b to select papersize. This obsoletes the -A and -U option,
+  but these are still maintained for backward comatibility.
+
+- option -X to print sheet header.
+
+- option -s to set tabstop.
+
+- Special release for the CD companion to Evi Nemeth's
+  Unix System Management book.

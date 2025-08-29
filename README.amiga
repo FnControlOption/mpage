@@ -1,0 +1,31 @@
+Short:    mpage 2.5 (68k+PPC)
+Author:   Marcel Mol, Mark Hahn, Andreas Kleinert (port amiga)
+Uploader: info@ar-kleinert.de
+Type:     text/misc
+
+ Amiga 68k/PPC port of Mpage.
+
+ Mpage is a program to reduce and print multiple pages of text per
+ sheet on a PostScript compatible printer.
+ It also has limited functionality to do the same with postscript files itself.
+
+ The PPC binaries have the ".elf" extension and is useable
+ from Shell when being used with ppc.library V46+ or
+ Frank Wille's emulation for WOS (V0.6b or higher).
+
+ Have fun.
+
+ Usage (for example):
+
+   MPage TESTFILE >prt:
+   MPage TESTFILE >T:DESTFILE
+
+ --
+ ARK, 25/Jul/99
+
+
+Files specific for amiga:
+
+	SCOPTIONS
+	mpage.info
+	msample.info

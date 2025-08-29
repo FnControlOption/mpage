@@ -1,0 +1,22 @@
+Begin2
+Title        = Mpage, many to one page printing utility
+Desc1        = Mpage takes in plaintext and outputs postscript that will print
+Desc2        = that text as 1, 2, 4, or 8 pages on 1.  Pages are tiled, and
+Desc3        = seperated by lines.
+Author       = Marcel Mol 
+Maintainer   = Marcel Mol
+Site1        = http://www.mesa.nl
+Location1    = /pub/mpage
+Site2        = ftp://ftp.mesa.nl
+Location2    = /pub/mpage
+File1        = mpage-2.5.8.tgz
+FileSize1    = xxx
+Required1    = A postscript printer, or a postscript interpreter (such as
+Required2    = ghostscript).
+CopyPolicy   = GPLv2 or later
+Keywords     = mpage, printing, postscript, saving trees
+Comment1     = See CHANGES file.
+Entered      = 
+EnteredBy    = Marcel Mol
+CheckedEmail = marcel@mesa.nl
+End
