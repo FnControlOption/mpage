@@ -226,7 +226,7 @@ ps_title(char *name, FILE *outfd)
     fprintf(outfd, "%%%%Creator: %s %s\n", MPAGE, VERSION);
     (void) time(&curr_time);
     time_str = ctime(&curr_time);
-    fprintf(outfd, "%%%%CreationDate: %s", time_str);
+    fprintf(outfd, "%%%%CreationDate: %s\n", time_str);
     fprintf(outfd, "%%%%Orientation: %s\n", orientation ? "Landscape" : "Portrait");
     fprintf(outfd, "%%%%DocumentMedia: %s %d %d\n", media, ps_width, ps_height);
     fprintf(outfd, "%%%%BoundingBox: %d %d %d %d\n",

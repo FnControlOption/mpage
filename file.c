@@ -170,13 +170,13 @@ do_stdin(struct sheet *asheet, FILE *outfd)
      
     (void) strcpy(tmpfile, "/tmp/mpage-stdin-XXXXXX");
     if ( (tmpfd = mkstemp(tmpfile)) == -1) {
-        fprintf(stderr, "%s: cannot create temporary file", MPAGE);
+        fprintf(stderr, "%s: cannot create temporary file\n", MPAGE);
         perror(MPAGE);
         return;
     }
     close(tmpfd);
     if ((fd = fopen (tmpfile, "w")) == NULL) {
-        fprintf(stderr, "%s: cannot reopen temporary file", MPAGE);
+        fprintf(stderr, "%s: cannot reopen temporary file\n", MPAGE);
         perror(MPAGE);
         return;
     } 
@@ -211,7 +211,7 @@ do_stdin(struct sheet *asheet, FILE *outfd)
          */
         (void)strcpy(tmpfile, "/tmp/mpageXXXXXX");
         if ( (tmpfd = mkstemp(tmpfile)) == -1) {
-            fprintf(stderr, "%s: cannot create temporary file", MPAGE);
+            fprintf(stderr, "%s: cannot create temporary file\n", MPAGE);
             perror(MPAGE);
             return;
 	}
@@ -283,7 +283,7 @@ do_stdin(struct sheet *asheet, FILE *outfd)
 	 */
         (void)strcpy(tmpfile, "/tmp/mpageXXXXXX");
         if ( (tmpfd = mkstemp(tmpfile)) == -1) {
-            fprintf(stderr, "%s: cannot create temporary file", MPAGE);
+            fprintf(stderr, "%s: cannot create temporary file\n", MPAGE);
 	    tmpfile[0] = 0;
 	}
         close(tmpfd);
